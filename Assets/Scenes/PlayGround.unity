@@ -1718,7 +1718,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede120129c4a4974a879d80d7760177e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayGroundDamageUpdate
-  maxHealth: 100
+  maxHealth: 99999
   minHealth: 0
   currentHealth: 0
   element: 1
