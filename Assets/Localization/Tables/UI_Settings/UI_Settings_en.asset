@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Settings_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 502844437f0772242bafab305d957cfc, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 128997961728
+    m_Localized: Graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136983916544
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 139181731840
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 142566535168
+    m_Localized: Accesibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 555122470912
+    m_Localized: Screen Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559279026176
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 755782168576
+    m_Localized: General Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 758130978816
+    m_Localized: Music Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760177799168
+    m_Localized: Effects Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039216455680
+    m_Localized: Dialogue Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1409321840640
+    m_Localized: General Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1432507953152
+    m_Localized: Horizontal Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1435527852032
+    m_Localized: Vertical Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1439176896512
+    m_Localized: Control Assignment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977079607296
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1978958655488
+    m_Localized: Head Bobbing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1980342775808
+    m_Localized: Daltonism
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

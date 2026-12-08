@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Settings Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Settings
+  m_TableCollectionNameGuidString: 502844437f0772242bafab305d957cfc
+  m_Entries:
+  - m_Id: 128997961728
+    m_Key: SettingsSections_Graphics_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136983916544
+    m_Key: SettingsSections_Audio_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 139181731840
+    m_Key: SettingsSections_Controls_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 142566535168
+    m_Key: SettingsSections_Accesibility_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 555122470912
+    m_Key: GraphicsSettings_ScreenMode_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559279026176
+    m_Key: GraphicsSettings_Resolution_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 755782168576
+    m_Key: AudioSettings_GeneralVolume_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 758130978816
+    m_Key: AudioSettings_MusicVolume_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760177799168
+    m_Key: AudioSettings_EffectsVolume_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039216455680
+    m_Key: AudioSettings_DialogueVolume_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1409321840640
+    m_Key: ControlsSettings_GeneralSensitivity_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1432507953152
+    m_Key: ControlsSettings_HorizontalSensitivity_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1435527852032
+    m_Key: ControlsSettings_VerticalSensitivity_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1439176896512
+    m_Key: ControlsSettings_ControlAssignment_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977079607296
+    m_Key: AccesibilitySettings_Language_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1978958655488
+    m_Key: AccesibilitySettings_HeadBobbing_Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1980342775808
+    m_Key: AccesibilitySettings_Daltonism_Tag
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6789685693231399192
+  references:
+    version: 2
+    RefIds:
+    - rid: 6789685693231399192
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796688187554

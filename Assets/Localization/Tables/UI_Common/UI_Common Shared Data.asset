@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Common Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Common
+  m_TableCollectionNameGuidString: a119b92de6cd7e449ae251b15da3aefd
+  m_Entries:
+  - m_Id: 8793403392
+    m_Key: Start_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11897188352
+    m_Key: Confirmation_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15302963200
+    m_Key: Cancel_Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22194204672
+    m_Key: ExitConfirmation_Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628787032064
+    m_Key: Back_Button
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6789685693231399193
+  references:
+    version: 2
+    RefIds:
+    - rid: 6789685693231399193
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796688805251
