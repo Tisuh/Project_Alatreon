@@ -6250,6 +6250,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8051762688800325565, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d9bb2cde0aa20bc47a6f057e42591e75, type: 3}
     - target: {fileID: 8416647885690492222, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
       propertyPath: m_Name
       value: SelectLevel2_Button
@@ -7834,6 +7838,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8051762688800325565, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 41ac5ef37b905954c9c7d6b237bc1219, type: 3}
     - target: {fileID: 8416647885690492222, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
       propertyPath: m_Name
       value: SelectLevel3_Button
@@ -9505,6 +9513,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8051762688800325565, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bdfb8736162ae79499e20c4ce9e2e42a, type: 3}
     - target: {fileID: 8416647885690492222, guid: e6d66fea2688f8b469e75d5a3936ed04, type: 3}
       propertyPath: m_Name
       value: SelectLevel1_Button
