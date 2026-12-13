@@ -4294,10 +4294,12 @@ MonoBehaviour:
   dashForce: 30
   dashDuration: 0.15
   dashCooldown: 0.5
+  climbSpeed: 0.2
   crouchSpeedModifier: 0.5
   crouchPivotDisplacement: 0.6
   slideForce: 7
-  slideMaxTime: 0.9
+  slideMaxTime: 0.8
+  crouchTransitionSpeed: 0.1
   defaultCollider: {fileID: 615257700}
   crouchCollider: {fileID: 615257709}
   pivot: {fileID: 846348695}

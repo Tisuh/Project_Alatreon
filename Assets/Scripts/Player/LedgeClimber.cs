@@ -16,10 +16,12 @@ public class LedgeClimber : MonoBehaviour
 
     private RaycastHit hit;
     private Rigidbody rb;
+    private FirstPersonController fpController;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        fpController = GetComponent<FirstPersonController>();
     }
 
     void Update()
@@ -33,8 +35,7 @@ public class LedgeClimber : MonoBehaviour
                 {
                     if (Physics.Raycast(hit.point + ledgeClimberPointOffset, Vector3.down, out RaycastHit secondHit, 2, ledgeClimberLayerMask)) // Lanzar raycast para comprobar a que punto mover el personaje
                     {
-                        transform.position = secondHit.point + targetPositionOffset;
-                        rb.linearVelocity = Vector3.zero;
+                        fpController.Climb(secondHit.point + targetPositionOffset);
                     }
                 }
             }

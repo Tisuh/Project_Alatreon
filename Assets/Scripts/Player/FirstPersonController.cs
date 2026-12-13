@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum MovementType
 {
-    Default, Crouch, Dash, Slide
+    Default, Crouch, Dash, Slide, Climb
 }
 
 public class FirstPersonController : MonoBehaviour
@@ -20,11 +20,15 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float dashDuration = 10;
     [SerializeField] private float dashCooldown = 10;
 
+    [Header("Climb Stats")]
+    [SerializeField] private float climbSpeed = 0.2f;
+
     [Header("Slide And Crouch Stats")]
     [SerializeField] private float crouchSpeedModifier = 0.5f;
     [SerializeField] private float crouchPivotDisplacement = 0.6f;
     [SerializeField] private float slideForce = 2;
     [SerializeField] private float slideMaxTime = 0.2f;
+    [SerializeField] private float crouchTransitionSpeed = 0.1f;
     [SerializeField] private Collider defaultCollider, crouchCollider;
 
     [Header("Refs")]
@@ -42,6 +46,7 @@ public class FirstPersonController : MonoBehaviour
     private bool canDash = true;
     private float speedModifier = 1;
     private CeilingChecker ceilingChecker;
+    private float defaultPivotHeight;
     #endregion
 
     #region Métodos por defecto
@@ -52,6 +57,7 @@ public class FirstPersonController : MonoBehaviour
         ledgeClimber = GetComponent<LedgeClimber>();
         col = GetComponent<CapsuleCollider>();
         ceilingChecker = GetComponent<CeilingChecker>();
+        defaultPivotHeight = pivot.localPosition.y;
     }
 
     private void Start()
@@ -61,6 +67,8 @@ public class FirstPersonController : MonoBehaviour
 
     private void Update()
     {
+        if (movementType == MovementType.Climb) return;
+
         input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical")).normalized; // Capturar input WASD
         input = transform.TransformDirection(input); // Transformar el vector de input para que sea relativo al jugador
 
@@ -132,12 +140,13 @@ public class FirstPersonController : MonoBehaviour
 
     void CrouchAndSlide()
     {
+        LeanTween.cancel(gameObject);
         if ((movementType == MovementType.Crouch || movementType == MovementType.Slide) && !ceilingChecker.hasCeiling) // Ponerse de pie
         {
             movementType = MovementType.Default;
             defaultCollider.enabled = true;
             crouchCollider.enabled = false;
-            pivot.position += Vector3.up * crouchPivotDisplacement;
+            pivot.LeanMoveLocalY(defaultPivotHeight, crouchTransitionSpeed).setEaseOutBack();
             ChangeSpeedModifier();
         }
         else if (movementType == MovementType.Default && input.sqrMagnitude > 0.001f) // Deslizarse por el suelo (si te estas moviendo)
@@ -165,7 +174,7 @@ public class FirstPersonController : MonoBehaviour
         movementType = movType;
         defaultCollider.enabled = false;
         crouchCollider.enabled = true;
-        pivot.position -= Vector3.up * crouchPivotDisplacement;
+        pivot.LeanMoveLocalY(defaultPivotHeight - crouchPivotDisplacement, crouchTransitionSpeed).setEaseOutBack();
         ChangeSpeedModifier();
     }
 
@@ -185,9 +194,23 @@ public class FirstPersonController : MonoBehaviour
             case MovementType.Slide:
                 speedModifier = crouchSpeedModifier;
                 break;
+            case MovementType.Climb:
+                speedModifier = 1;
+                break;
             default:
                 break;
         }
+    }
+
+    public void Climb(Vector3 climbPoint)
+    {
+        if (movementType == MovementType.Climb) return;
+
+        movementType = MovementType.Climb;
+        ChangeSpeedModifier();
+        LeanTween.cancel(gameObject);
+        transform.LeanMove(climbPoint, climbSpeed).setEaseInCubic().setOnComplete(()=> movementType = MovementType.Default);
+        rb.linearVelocity = Vector3.zero;
     }
     #endregion
 
