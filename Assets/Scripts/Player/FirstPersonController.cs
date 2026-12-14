@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum MovementType
 {
-    Default, Crouch, Dash, Slide, Climb
+    Default, Crouch, Dash, Slide, Climb, Grapple
 }
 
 public class FirstPersonController : MonoBehaviour
@@ -67,7 +67,7 @@ public class FirstPersonController : MonoBehaviour
 
     private void Update()
     {
-        if (movementType == MovementType.Climb) return;
+        if (movementType == MovementType.Climb || movementType == MovementType.Grapple) return;
 
         input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical")).normalized; // Capturar input WASD
         input = transform.TransformDirection(input); // Transformar el vector de input para que sea relativo al jugador
@@ -194,9 +194,6 @@ public class FirstPersonController : MonoBehaviour
             case MovementType.Slide:
                 speedModifier = crouchSpeedModifier;
                 break;
-            case MovementType.Climb:
-                speedModifier = 1;
-                break;
             default:
                 break;
         }
@@ -207,10 +204,40 @@ public class FirstPersonController : MonoBehaviour
         if (movementType == MovementType.Climb) return;
 
         movementType = MovementType.Climb;
-        ChangeSpeedModifier();
-        LeanTween.cancel(gameObject);
-        transform.LeanMove(climbPoint, climbSpeed).setEaseInCubic().setOnComplete(()=> movementType = MovementType.Default);
+        input = Vector3.zero;
+        rb.useGravity = false;
         rb.linearVelocity = Vector3.zero;
+
+        LeanTween.cancel(gameObject);
+        transform.LeanMove(climbPoint, climbSpeed).setEaseInCubic().setOnComplete(EndClimb);
+    }
+
+    void EndClimb()
+    {
+        movementType = MovementType.Default;
+        rb.useGravity = true;
+    }
+
+    public void Grapple(Transform grapplePoint)
+    {
+        if (movementType == MovementType.Grapple) return;
+
+        movementType = MovementType.Grapple;
+        input = Vector3.zero;
+        rb.useGravity = false;
+        rb.linearVelocity = Vector3.zero;
+
+        LeanTween.cancel(gameObject);
+
+        // Continuar
+    }
+
+    void EndGrapple()
+    {
+        movementType = MovementType.Default;
+        rb.useGravity = true;
+
+        // Continuar
     }
     #endregion
 
