@@ -11,6 +11,7 @@ public class FirstPersonController : MonoBehaviour
     #region Variables serializadas
     [Header("General Stats")]
     [SerializeField] private float moveSpeed = 4;
+    [SerializeField] private float acceleration = 10;
     [SerializeField] private float rotationSpeed = 4;
     [SerializeField] private float jumpForce = 4;
     [SerializeField] MovementType movementType;
@@ -22,6 +23,10 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("Climb Stats")]
     [SerializeField] private float climbSpeed = 0.2f;
+
+    [Header("Grapple Stats")]
+    [SerializeField] private Vector3 endPointOffset;
+    [SerializeField] private float grappleImpulseForce;
 
     [Header("Slide And Crouch Stats")]
     [SerializeField] private float crouchSpeedModifier = 0.5f;
@@ -92,6 +97,7 @@ public class FirstPersonController : MonoBehaviour
 
         if (Input.GetButtonDown("Dash") && canDash) // Dash
         {
+            if (movementType == MovementType.Crouch || movementType == MovementType.Slide) CrouchAndSlide();
             Dash();
         }
 
@@ -110,10 +116,15 @@ public class FirstPersonController : MonoBehaviour
     {
         if (movementType == MovementType.Dash || movementType == MovementType.Slide) return;
 
-        Vector3 movement = input * moveSpeed * speedModifier; // Calcular la velocidad de movimiento
-        movement.y = rb.linearVelocity.y; // Conservar la velocidad vertical para mantener la gravedad
+        // Calcular la velocidad maxima a la que queremos llegar
+        Vector3 desiredVelocity = input.normalized * moveSpeed * speedModifier;
+        // Calcular la velocidad actual, ignorando eje y
+        Vector3 currentVelocity = rb.linearVelocity;
+        currentVelocity.y = 0;
+        // Calcular la diferencia entre el maximo de velocidad y la que ya tiene
+        Vector3 velocityDifference = desiredVelocity - currentVelocity;
 
-        rb.linearVelocity = movement; // Aplicar el movimiento al Rigidbody
+        rb.AddForce(velocityDifference * acceleration, ForceMode.Acceleration);
     }
     #endregion
 
@@ -224,20 +235,28 @@ public class FirstPersonController : MonoBehaviour
 
         movementType = MovementType.Grapple;
         input = Vector3.zero;
-        rb.useGravity = false;
         rb.linearVelocity = Vector3.zero;
+        rb.useGravity = false;
+        Vector3 directionToPlayer = transform.position - grapplePoint.position;
+        Vector3 endPoint = grapplePoint.position + grapplePoint.forward + endPointOffset;
+        Vector3 grappleDirection = grapplePoint.forward;
+
+        if (Vector3.Dot(grapplePoint.forward, directionToPlayer.normalized) > 0)
+        {
+            endPoint = grapplePoint.position + (-grapplePoint.forward) + endPointOffset;
+            grappleDirection = -grapplePoint.forward;
+        }
 
         LeanTween.cancel(gameObject);
-
-        // Continuar
+        transform.LeanMove(endPoint, 0.3f).setOnComplete(()=> EndGrapple(grappleDirection));
     }
 
-    void EndGrapple()
+    void EndGrapple(Vector3 grappleDirection)
     {
         movementType = MovementType.Default;
         rb.useGravity = true;
-
-        // Continuar
+        Vector3 impulseDirection = grappleDirection + Vector3.up;
+        rb.AddForce(impulseDirection * grappleImpulseForce, ForceMode.VelocityChange);
     }
     #endregion
 
