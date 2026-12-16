@@ -1648,13 +1648,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 291641201}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
+  m_LocalRotation: {x: -0.28139108, y: -0.28139108, z: 0.6487057, w: 0.6487057}
   m_LocalPosition: {x: -14.33, y: 10.46, z: -12.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: -46.9, z: 90}
 --- !u!1 &296047274
 GameObject:
   m_ObjectHideFlags: 0
@@ -4413,6 +4413,8 @@ MonoBehaviour:
   climbSpeed: 0.2
   endPointOffset: {x: 0, y: -1, z: 0}
   grappleImpulseForce: 10
+  grappleImpulseForceHorizontal: 500
+  grappleImpulseForceVertical: 20
   crouchSpeedModifier: 0.5
   crouchPivotDisplacement: 0.6
   slideForce: 8

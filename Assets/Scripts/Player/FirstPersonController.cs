@@ -27,6 +27,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("Grapple Stats")]
     [SerializeField] private Vector3 endPointOffset;
     [SerializeField] private float grappleImpulseForce;
+    [SerializeField] private float grappleImpulseForceHorizontal = 500;
+    [SerializeField] private float grappleImpulseForceVertical = 20;
 
     [Header("Slide And Crouch Stats")]
     [SerializeField] private float crouchSpeedModifier = 0.5f;
@@ -95,21 +97,21 @@ public class FirstPersonController : MonoBehaviour
             }
         }
 
-        if (Input.GetButtonDown("Dash") && canDash) // Dash
-        {
-            if (movementType == MovementType.Crouch || movementType == MovementType.Slide) CrouchAndSlide();
-            Dash();
-        }
+        //if (Input.GetButtonDown("Dash") && canDash) // Dash
+        //{
+        //    if (movementType == MovementType.Crouch || movementType == MovementType.Slide) CrouchAndSlide();
+        //    Dash();
+        //}
 
-        if (Input.GetButtonDown("Crouch")) // Crouch
-        {
-            CrouchAndSlide();
-        }
+        //if (Input.GetButtonDown("Crouch")) // Crouch
+        //{
+        //    CrouchAndSlide();
+        //}
 
-        if (Input.GetButtonDown("GrapplingHook")) // Grappling Hook
-        {
-            grapplingHook.SetActive(true);
-        }
+        //if (Input.GetButtonDown("GrapplingHook")) // Grappling Hook
+        //{
+        //    grapplingHook.SetActive(true);
+        //}
     }
 
     private void FixedUpdate()
@@ -255,8 +257,9 @@ public class FirstPersonController : MonoBehaviour
     {
         movementType = MovementType.Default;
         rb.useGravity = true;
-        Vector3 impulseDirection = grappleDirection + Vector3.up;
-        rb.AddForce(impulseDirection * grappleImpulseForce, ForceMode.VelocityChange);
+        Vector3 impulseDirection = grappleDirection/* + Vector3.up*/;
+        Debug.Log(impulseDirection);
+        rb.AddForce((impulseDirection * grappleImpulseForceHorizontal) + (Vector3.up * grappleImpulseForceVertical), ForceMode.VelocityChange);
     }
     #endregion
 
