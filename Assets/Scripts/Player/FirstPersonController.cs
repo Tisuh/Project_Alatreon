@@ -12,6 +12,7 @@ public class FirstPersonController : MonoBehaviour
     [Header("General Stats")]
     [SerializeField] private float moveSpeed = 4;
     [SerializeField] private float acceleration = 10;
+    [SerializeField] private float aerialAcceleration = 2;
     [SerializeField] private float rotationSpeed = 4;
     [SerializeField] private float jumpForce = 4;
     [SerializeField] MovementType movementType;
@@ -20,13 +21,13 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float dashForce = 10;
     [SerializeField] private float dashDuration = 10;
     [SerializeField] private float dashCooldown = 10;
+    [SerializeField] private float afterDashForce = 5;
 
     [Header("Climb Stats")]
     [SerializeField] private float climbSpeed = 0.2f;
 
     [Header("Grapple Stats")]
     [SerializeField] private Vector3 endPointOffset;
-    [SerializeField] private float grappleImpulseForce;
     [SerializeField] private float grappleImpulseForceHorizontal = 500;
     [SerializeField] private float grappleImpulseForceVertical = 20;
 
@@ -97,21 +98,21 @@ public class FirstPersonController : MonoBehaviour
             }
         }
 
-        //if (Input.GetButtonDown("Dash") && canDash) // Dash
-        //{
-        //    if (movementType == MovementType.Crouch || movementType == MovementType.Slide) CrouchAndSlide();
-        //    Dash();
-        //}
+        if (Input.GetButtonDown("Dash") && canDash) // Dash
+        {
+            if (movementType == MovementType.Crouch || movementType == MovementType.Slide) CrouchAndSlide();
+            Dash();
+        }
 
-        //if (Input.GetButtonDown("Crouch")) // Crouch
-        //{
-        //    CrouchAndSlide();
-        //}
+        if (Input.GetButtonDown("Crouch")) // Crouch
+        {
+            CrouchAndSlide();
+        }
 
-        //if (Input.GetButtonDown("GrapplingHook")) // Grappling Hook
-        //{
-        //    grapplingHook.SetActive(true);
-        //}
+        if (Input.GetButtonDown("GrapplingHook")) // Grappling Hook
+        {
+            grapplingHook.SetActive(true);
+        }
     }
 
     private void FixedUpdate()
@@ -126,7 +127,14 @@ public class FirstPersonController : MonoBehaviour
         // Calcular la diferencia entre el maximo de velocidad y la que ya tiene
         Vector3 velocityDifference = desiredVelocity - currentVelocity;
 
-        rb.AddForce(velocityDifference * acceleration, ForceMode.Acceleration);
+        if (gc.isGrounded)
+        {
+            rb.AddForce(velocityDifference * acceleration, ForceMode.Acceleration);
+        }
+        else
+        {
+            rb.AddForce(velocityDifference * aerialAcceleration, ForceMode.Acceleration);
+        }
     }
     #endregion
 
@@ -138,17 +146,16 @@ public class FirstPersonController : MonoBehaviour
         ChangeSpeedModifier();
         canDash = false;
         rb.useGravity = false;
+        Vector3 dashDirection = transform.forward; // Por defecto Dashea hacia delante
 
         if (input.sqrMagnitude > 0.001f) // Dashea en la direccion de movimiento del personaje
         {
-            rb.AddForce(input * dashForce, ForceMode.VelocityChange);
-        }
-        else // Dashea hacia delante si no hay movimiento
-        {
-            rb.AddForce(transform.forward * dashForce, ForceMode.VelocityChange);
+            dashDirection = input;
         }
 
-        StartCoroutine(IsDashingCrt());
+        rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
+
+        StartCoroutine(IsDashingCrt(dashDirection));
     }
 
     void CrouchAndSlide()
@@ -257,25 +264,27 @@ public class FirstPersonController : MonoBehaviour
     {
         movementType = MovementType.Default;
         rb.useGravity = true;
-        Vector3 impulseDirection = grappleDirection/* + Vector3.up*/;
-        Debug.Log(impulseDirection);
+        Vector3 impulseDirection = grappleDirection;
         rb.AddForce((impulseDirection * grappleImpulseForceHorizontal) + (Vector3.up * grappleImpulseForceVertical), ForceMode.VelocityChange);
     }
     #endregion
 
     #region Corrutinas
-    IEnumerator IsDashingCrt()
+    IEnumerator IsDashingCrt(Vector3 dashDirection)
     {
         yield return new WaitForSeconds(dashDuration); // Tiempo para terminar el dash
         movementType = MovementType.Default;
         ChangeSpeedModifier();
         rb.useGravity = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.AddForce(dashDirection * afterDashForce, ForceMode.VelocityChange);
 
         yield return new WaitForSeconds(dashCooldown - dashDuration); // Tiempo para recargar el dash
         while (!gc.isGrounded)
         {
             yield return null;
         }
+
         canDash = true;
     }
 
