@@ -13,7 +13,7 @@ public class MovingPlatform : MonoBehaviour
     private bool isStopped;
     private Transform target;
     private Transform originalPoint;
-    private Vector3 movementDirection;
+    //private Vector3 movementDirection;
 
     private void Awake()
     {
@@ -41,6 +41,9 @@ public class MovingPlatform : MonoBehaviour
         Vector3 newPosition = Vector3.MoveTowards(rb.position, platformPoints[currentPoint].position, speed * Time.fixedDeltaTime); // Calcula las posiciones a las que se movera la plataforma
 
         rb.MovePosition(newPosition); // Mueve la plataforma
+
+        Vector3 platformDisplacement = newPosition - rb.position;
+        MoveGameObjectOnPlatform(platformDisplacement);
     }
 
     void ChangeCurrentPoint()
@@ -63,7 +66,15 @@ public class MovingPlatform : MonoBehaviour
                 isStopped = true;
                 StartCoroutine(PlatformStopCrt());
             }
+
+            //movementDirection = (target.position - rb.position); // Calcular la direccion en la que se tiene que mover la plataforma
+            //movementDirection = movementDirection.normalized; // Normalizar el vector de direccion
         }
+    }
+
+    void MoveGameObjectOnPlatform(Vector3 platformDisplacement)
+    {
+
     }
 
     IEnumerator PlatformStopCrt() // Detiene la plataforma durante el tiempo deseado

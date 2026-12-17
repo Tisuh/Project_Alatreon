@@ -30,6 +30,7 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private Vector3 endPointOffset;
     [SerializeField] private float grappleImpulseForceHorizontal = 500;
     [SerializeField] private float grappleImpulseForceVertical = 20;
+    [SerializeField] private float grappleDuration = 0.2f;
 
     [Header("Slide And Crouch Stats")]
     [SerializeField] private float crouchSpeedModifier = 0.5f;
@@ -257,7 +258,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
         LeanTween.cancel(gameObject);
-        transform.LeanMove(endPoint, 0.3f).setOnComplete(()=> EndGrapple(grappleDirection));
+        transform.LeanMove(endPoint, grappleDuration).setEaseInCubic().setOnComplete(()=> EndGrapple(grappleDirection));
     }
 
     void EndGrapple(Vector3 grappleDirection)
