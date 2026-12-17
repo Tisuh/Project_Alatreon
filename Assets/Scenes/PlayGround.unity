@@ -1554,7 +1554,7 @@ GameObject:
   - component: {fileID: 291641203}
   - component: {fileID: 291641202}
   m_Layer: 12
-  m_Name: Cylinder
+  m_Name: GrappleBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

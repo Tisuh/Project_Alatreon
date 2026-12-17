@@ -13,6 +13,7 @@ public class MovingPlatform : MonoBehaviour
     private bool isStopped;
     private Transform target;
     private Transform originalPoint;
+    private Vector3 movementDirection;
 
     private void Awake()
     {
