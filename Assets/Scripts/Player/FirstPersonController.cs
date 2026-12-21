@@ -50,12 +50,16 @@ public class FirstPersonController : MonoBehaviour
     private GroundChecker gc;
     private LedgeClimber ledgeClimber;
     private CapsuleCollider col;
-    private Vector3 input;
     private float pivotRotationX;
     private bool canDash = true;
     private float speedModifier = 1;
     private CeilingChecker ceilingChecker;
     private float defaultPivotHeight;
+    #endregion
+
+    #region Variables publicas
+    [HideInInspector] public bool isDead;
+    [HideInInspector] public Vector3 input;
     #endregion
 
     #region Métodos por defecto
@@ -76,7 +80,7 @@ public class FirstPersonController : MonoBehaviour
 
     private void Update()
     {
-        if (movementType == MovementType.Climb || movementType == MovementType.Grapple) return;
+        if (movementType == MovementType.Climb || movementType == MovementType.Grapple || isDead) return;
 
         input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical")).normalized; // Capturar input WASD
         input = transform.TransformDirection(input); // Transformar el vector de input para que sea relativo al jugador

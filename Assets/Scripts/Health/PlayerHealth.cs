@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class PlayerHealth : BaseHealth
 {
@@ -7,24 +8,37 @@ public class PlayerHealth : BaseHealth
     [SerializeField] private Image healthBarFiller;
     [SerializeField] private float healthBarUpdateSpeed = 5;
 
-    protected override void Death()
+    [SerializeField] private UnityEvent onDeath;
+
+    private FirstPersonController fpController;
+
+    private void Awake()
     {
-        Respawn();
+        fpController = GetComponent<FirstPersonController>();
     }
 
-    private void Respawn()
+    protected override void Death()
+    {
+        fpController.isDead = true;
+        fpController.input = Vector3.zero;
+        onDeath.Invoke();
+    }
+
+    public void Respawn()
     {
         currentHealth = maxHealth;
         transform.position = respawnTf.position;
         transform.rotation = Quaternion.Euler(0, respawnTf.rotation.y, 0);
+        fpController.isDead = false;
 
         UpdateHealthBar();
     }
 
     private void UpdateHealthBar()
     {
-        float healthBarNewValue = currentHealth * 0.01f;
+        float healthBarNewValue = (float)currentHealth / maxHealth;
 
+        //LeanTween.value(healthBarFiller.fillAmount, healthBarNewValue, 0.1f);
         healthBarFiller.fillAmount = healthBarNewValue;
     }
 
@@ -32,7 +46,7 @@ public class PlayerHealth : BaseHealth
     {
         base.TakeDamage(damage, damageElement);
 
-        if (currentHealth > 0)
+        if (currentHealth >= 0)
         {
             UpdateHealthBar();
         }

@@ -22,7 +22,10 @@ public abstract class BasePickUp : BaseInteractable
             isThrown = false;
             rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
 
-            collision.collider.GetComponent<BaseHealth>().TakeDamage(20);
+            if (collision.collider.TryGetComponent<BaseHealth>(out BaseHealth health))
+            {
+                health.TakeDamage(20);
+            }
         }
     }
 

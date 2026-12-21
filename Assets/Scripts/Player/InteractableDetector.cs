@@ -12,9 +12,17 @@ public class InteractableDetector : MonoBehaviour
     [SerializeField] private Text interactText;
 
     private Ray ray;
+    private FirstPersonController fpController;
+
+    private void Awake()
+    {
+        fpController = GetComponent<FirstPersonController>();
+    }
 
     void Update()
     {
+        if (fpController.isDead) return;
+
         if (interactableInHand == null)
         {
             Detect();

@@ -5,6 +5,7 @@ using UnityEngine.AI;
 public abstract class BaseEnemy : MonoBehaviour
 {
     [SerializeField] private GameObject[] waypoints;
+    [SerializeField] private bool searchForWaypoints;
 
     [Header("Detection")]
     [SerializeField] private float detectionRange;
@@ -29,7 +30,7 @@ public abstract class BaseEnemy : MonoBehaviour
 
     void Start()
     {
-        if (waypoints.Length <= 0)
+        if (waypoints.Length <= 0 && searchForWaypoints)
         {
             waypoints = GameObject.FindGameObjectsWithTag("EnemyWaypoints");
         }
