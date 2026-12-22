@@ -7,10 +7,15 @@ public enum elementType
 
 public abstract class BaseHealth : MonoBehaviour
 {
+    [Header("Health values")]
     [SerializeField] protected int maxHealth = 100;
     [SerializeField] protected int minHealth = 0;
     [SerializeField] protected int currentHealth;
+
+    [Header("Elements")]
     [SerializeField] private elementType element;
+    [SerializeField] private float weaknessDamageMultiplier = 1.3f;
+    [SerializeField] private float resistantDamageMultiplier = 0.7f;
 
     protected virtual void Start()
     {

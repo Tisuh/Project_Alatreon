@@ -247,6 +247,7 @@ public class FirstPersonController : MonoBehaviour
     {
         if (movementType == MovementType.Grapple) return;
 
+        StopCoroutine(SlidingTimeCrt());
         movementType = MovementType.Grapple;
         input = Vector3.zero;
         rb.linearVelocity = Vector3.zero;
@@ -263,6 +264,8 @@ public class FirstPersonController : MonoBehaviour
 
         LeanTween.cancel(gameObject);
         transform.LeanMove(endPoint, grappleDuration).setEaseInCubic().setOnComplete(()=> EndGrapple(grappleDirection));
+
+        canDash = true;
     }
 
     void EndGrapple(Vector3 grappleDirection)

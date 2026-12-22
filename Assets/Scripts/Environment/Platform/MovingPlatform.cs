@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
@@ -13,7 +14,10 @@ public class MovingPlatform : MonoBehaviour
     private bool isStopped;
     private Transform target;
     private Transform originalPoint;
-    //private Vector3 movementDirection;
+    private Vector3 movementDirection;
+    private Vector3 lastPosition; 
+
+    [HideInInspector] public List<Rigidbody> onPlatformObjects;
 
     private void Awake()
     {
@@ -26,6 +30,8 @@ public class MovingPlatform : MonoBehaviour
 
         originalPoint = platformPoints[0];
         originalPoint.SetParent(null); // Desemparentar el original point para que no se mueva con la plataforma
+
+        lastPosition = rb.position;
     }
 
     private void FixedUpdate()
@@ -42,8 +48,10 @@ public class MovingPlatform : MonoBehaviour
 
         rb.MovePosition(newPosition); // Mueve la plataforma
 
-        Vector3 platformDisplacement = newPosition - rb.position;
-        MoveGameObjectOnPlatform(platformDisplacement);
+        movementDirection = newPosition - lastPosition;
+        lastPosition = newPosition;
+
+        MoveGameObjectOnPlatform();
     }
 
     void ChangeCurrentPoint()
@@ -66,15 +74,15 @@ public class MovingPlatform : MonoBehaviour
                 isStopped = true;
                 StartCoroutine(PlatformStopCrt());
             }
-
-            //movementDirection = (target.position - rb.position); // Calcular la direccion en la que se tiene que mover la plataforma
-            //movementDirection = movementDirection.normalized; // Normalizar el vector de direccion
         }
     }
 
-    void MoveGameObjectOnPlatform(Vector3 platformDisplacement)
+    void MoveGameObjectOnPlatform()
     {
-
+        foreach (Rigidbody otherRb in onPlatformObjects)
+        {
+            otherRb.MovePosition(otherRb.position + movementDirection);
+        }
     }
 
     IEnumerator PlatformStopCrt() // Detiene la plataforma durante el tiempo deseado

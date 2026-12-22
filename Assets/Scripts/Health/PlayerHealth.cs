@@ -4,6 +4,7 @@ using UnityEngine.Events;
 
 public class PlayerHealth : BaseHealth
 {
+    [Header("Player things")]
     [SerializeField] private Transform respawnTf;
     [SerializeField] private Image healthBarFiller;
     [SerializeField] private float healthBarUpdateSpeed = 5;
